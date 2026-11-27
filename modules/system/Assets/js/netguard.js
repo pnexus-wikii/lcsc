@@ -59,13 +59,13 @@
             '#' + OVERLAY_ID + '.show{display:flex;}' +
             '#' + OVERLAY_ID + ' .ng-card{max-width:420px;width:100%;text-align:center;' +
                 'background:var(--surface,#fff);border:1px solid var(--border,#e5e7eb);' +
-                'border-radius:14px;padding:32px 28px;box-shadow:0 12px 40px rgba(0,0,0,.12);}' +
+                'border-radius:18px;padding:32px 28px;box-shadow:0 12px 40px rgba(0,0,0,.12);}' +
             '#' + OVERLAY_ID + ' .ng-ico{font-size:40px;margin-bottom:12px;line-height:1;}' +
             '#' + OVERLAY_ID + ' .ng-title{font-size:18px;font-weight:700;margin-bottom:8px;}' +
             '#' + OVERLAY_ID + ' .ng-desc{font-size:13px;line-height:1.7;opacity:.75;margin-bottom:16px;}' +
             '#' + OVERLAY_ID + ' .ng-tips{text-align:left;font-size:12px;line-height:1.9;' +
                 'opacity:.7;margin:0 0 20px;padding-left:20px;}' +
-            '#' + OVERLAY_ID + ' .ng-btn{width:100%;padding:11px 20px;border:none;border-radius:8px;' +
+            '#' + OVERLAY_ID + ' .ng-btn{width:100%;padding:11px 20px;border:none;border-radius:12px;' +
                 'background:var(--accent,#3b82f6);color:#fff;font-size:14px;font-weight:600;' +
                 'cursor:pointer;font-family:inherit;}' +
             '#' + OVERLAY_ID + ' .ng-btn:hover{filter:brightness(1.08);}' +

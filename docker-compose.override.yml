@@ -1,0 +1,48 @@
+name: lcsc-dev
+services:
+  app:
+    environment:
+      LCSC_LOCAL_AUTOLOGIN: ${LCSC_LOCAL_AUTOLOGIN:-0}
+      LCSC_LOCAL_BIND: ${LCSC_BIND_IP:-0.0.0.0}
+      LCSC_LOCAL_PORT: ${LCSC_PORT:-8080}
+    entrypoint: ["/bin/sh", "/etc/lcsc-dev/start.sh"]
+    volumes:
+      - ./docker/dev-start.sh:/etc/lcsc-dev/start.sh:ro
+      - ./app:/var/www/html/app:ro
+      - ./modules:/var/www/html/modules:ro
+      - ./ui:/var/www/html/ui:ro
+      - ./mobile:/var/www/html/mobile:ro
+      - ./third_party:/var/www/html/third_party:ro
+      - ./.htaccess:/var/www/html/.htaccess:ro
+      - ./composer.json:/var/www/html/composer.json:ro
+      - ./version.json:/var/www/html/version.json:ro
+      - ./scan_decoder.js:/var/www/html/scan_decoder.js:ro
+      - ./api.php:/var/www/html/api.php:ro
+      - ./config.php:/var/www/html/config.php:ro
+      - ./detail_ajax.php:/var/www/html/detail_ajax.php:ro
+      - ./external_api.php:/var/www/html/external_api.php:ro
+      - ./index.php:/var/www/html/index.php:ro
+      - ./install.php:/var/www/html/install.php:ro
+      - ./login.php:/var/www/html/login.php:ro
+      - ./logout.php:/var/www/html/logout.php:ro
+      - ./print.php:/var/www/html/print.php:ro
+  web:
+    volumes:
+      - ./app:/var/www/html/app:ro
+      - ./modules:/var/www/html/modules:ro
+      - ./ui:/var/www/html/ui:ro
+      - ./mobile:/var/www/html/mobile:ro
+      - ./third_party:/var/www/html/third_party:ro
+      - ./.htaccess:/var/www/html/.htaccess:ro
+      - ./composer.json:/var/www/html/composer.json:ro
+      - ./version.json:/var/www/html/version.json:ro
+      - ./scan_decoder.js:/var/www/html/scan_decoder.js:ro
+      - ./api.php:/var/www/html/api.php:ro
+      - ./config.php:/var/www/html/config.php:ro
+      - ./detail_ajax.php:/var/www/html/detail_ajax.php:ro
+      - ./external_api.php:/var/www/html/external_api.php:ro
+      - ./index.php:/var/www/html/index.php:ro
+      - ./install.php:/var/www/html/install.php:ro
+      - ./login.php:/var/www/html/login.php:ro
+      - ./logout.php:/var/www/html/logout.php:ro
+      - ./print.php:/var/www/html/print.php:ro

@@ -62,13 +62,13 @@
 .bom-kpi.is-danger .bom-kpi-v{color:var(--red)}
 .bom-kpi.is-ok .bom-kpi-v{color:var(--green)}
 .bom-kpi-tag{
-    margin-top:2px;padding:0 6px;border-radius:4px;align-self:flex-start;
+    margin-top:2px;padding:0 6px;border-radius:6px;align-self:flex-start;
     background:var(--yellow-dim);color:var(--yellow);
     font-size:var(--fs-xs);line-height:16px;white-space:nowrap;
 }
 .bom-kpi-input input{
     width:52px;height:24px;padding:0 5px;
-    border:1px solid var(--border);border-radius:4px;
+    border:1px solid var(--border);border-radius:6px;
     background:var(--surface2);color:var(--text);
     font-family:var(--font-mono);font-size:var(--fs-md);text-align:right;
 }
@@ -87,12 +87,12 @@ html:has(#bomStickyBar) body{overflow-x:clip}
 /* 分段控件：整体一个底槽，选中项用白底+阴影「浮起」 */
 .bom-seg{
     display:inline-flex;align-items:center;gap:2px;
-    padding:3px;border-radius:8px;
+    padding:3px;border-radius:12px;
     background:var(--surface2);border:1px solid var(--border);
 }
 .bom-seg-all,.bom-seg-i,.bom-ver-i{
     display:inline-flex;align-items:center;gap:5px;
-    padding:4px 11px;border:none;border-radius:5px;
+    padding:4px 11px;border:none;border-radius:8px;
     background:transparent;color:var(--text2);
     font-family:inherit;font-size:var(--fs-base);line-height:1.5;
     cursor:pointer;white-space:nowrap;
@@ -146,7 +146,7 @@ html:has(#bomStickyBar) body{overflow-x:clip}
     display:inline-flex;align-items:center;gap:10px;
     margin-left:auto;padding:5px 5px 5px 12px;
     background:var(--surface);border:1px solid var(--border);
-    border-radius:8px;box-shadow:var(--shadow-sm);
+    border-radius:12px;box-shadow:var(--shadow-sm);
 }
 .bom-checkout-fields{display:inline-flex;align-items:center;gap:10px}
 .bom-field{display:inline-flex;flex-direction:column;gap:2px;min-width:0}
@@ -156,7 +156,7 @@ html:has(#bomStickyBar) body{overflow-x:clip}
 }
 .bom-field input,.bom-field select{
     height:28px;padding:0 8px;
-    border:1px solid var(--border);border-radius:5px;
+    border:1px solid var(--border);border-radius:8px;
     background:var(--surface2);color:var(--text);
     font-family:inherit;font-size:var(--fs-base);
 }
@@ -174,12 +174,12 @@ html:has(#bomStickyBar) body{overflow-x:clip}
     position:absolute;right:0;top:calc(100% + 6px);
     min-width:212px;z-index:var(--z-dropdown,210);
     background:var(--surface);border:1px solid var(--border);
-    border-radius:8px;box-shadow:var(--shadow-lg);
+    border-radius:12px;box-shadow:var(--shadow-lg);
     padding:5px;
 }
 .bom-more-menu a,.bom-more-menu button{
     display:block;width:100%;text-align:left;
-    padding:7px 10px;border:0;border-radius:5px;background:transparent;
+    padding:7px 10px;border:0;border-radius:8px;background:transparent;
     color:var(--text);font-family:inherit;font-size:var(--fs-base);
     line-height:1.5;cursor:pointer;text-decoration:none;
 }
@@ -205,12 +205,12 @@ html:has(#bomStickyBar) body{overflow-x:clip}
     font-weight:var(--fw-semibold);color:var(--text);
 }
 .bom-edit-sec-h::before{
-    content:'';width:3px;height:12px;border-radius:2px;
+    content:'';width:3px;height:12px;border-radius:4px;
     background:var(--accent);align-self:center;
 }
 .bom-edit-sec-tip{font-size:var(--fs-sm);font-weight:var(--fw-normal);color:var(--text3)}
 .bom-desktop-table .table-wrap,
-.bom-table-wrap{border-radius:8px}
+.bom-table-wrap{border-radius:12px}
 .bom-table{font-size:var(--fs-md)}
 .bom-table thead th{
     background:var(--surface2);color:var(--text2);
@@ -238,7 +238,7 @@ html:has(#bomStickyBar) body{overflow-x:clip}
 /* 首屏骨架屏 */
 .bom-skel-row td{padding:16px 14px;border-top:1px solid var(--border)}
 .bom-skel-bar{
-    display:block;height:14px;border-radius:4px;
+    display:block;height:14px;border-radius:6px;
     background:linear-gradient(90deg,var(--surface2) 25%,var(--surface3) 37%,var(--surface2) 63%);
     background-size:400% 100%;animation:bomSkelShimmer 1.4s ease infinite;
 }
@@ -270,7 +270,7 @@ a.bom-p-no:hover{text-decoration:underline}
     font-family:var(--font-mono);line-height:1.5;
 }
 .bom-cat{
-    display:inline-block;padding:0 6px;border-radius:4px;
+    display:inline-block;padding:0 6px;border-radius:6px;
     background:var(--surface2);color:var(--text2);
     font-family:var(--font-sans);font-size:var(--fs-xs);line-height:16px;
 }
@@ -321,7 +321,7 @@ a.bom-p-no:hover{text-decoration:underline}
 .bom-metrics{
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
     gap:1px;background:var(--border);
-    border:1px solid var(--border);border-radius:8px;overflow:hidden;
+    border:1px solid var(--border);border-radius:12px;overflow:hidden;
 }
 .bom-metric{
     display:flex;flex-direction:column;gap:2px;
@@ -348,7 +348,7 @@ a.bom-p-no:hover{text-decoration:underline}
 .bom-capacity-sub{color:var(--text3);font-size:var(--fs-sm)}
 .bom-capacity.warn{background:var(--yellow-dim);border-left-color:var(--yellow);color:var(--text2)}
 
-.bom-shortage-wrap{border-radius:8px}
+.bom-shortage-wrap{border-radius:12px}
 /* 缺料明细表容器（出库失败弹窗内）。限高滚动，防止长列表把弹窗撑出视口 */
 .bco-shortage-wrap{margin-top:12px;max-height:260px;overflow-y:auto;}
 .bom-shortage-table{font-size:var(--fs-base)}
@@ -368,7 +368,7 @@ a.bom-p-no:hover{text-decoration:underline}
 .bom-empty-row{text-align:center;color:var(--text2);padding:22px 0!important}
 
 .bom-import-box{
-    display:none;margin-bottom:12px;padding:12px 14px;border-radius:8px;
+    display:none;margin-bottom:12px;padding:12px 14px;border-radius:12px;
     font-size:var(--fs-base);line-height:1.7;
 }
 .bom-import-box.is-on{display:block;}
@@ -378,7 +378,7 @@ a.bom-p-no:hover{text-decoration:underline}
 .bom-imp-msg.is-ok{color:var(--green);}
 .bom-imp-msg.is-bad{color:var(--red);}
 .bom-imp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
-.bom-imp-cell{background:var(--surface2);border-radius:6px;padding:8px 10px;text-align:center;}
+.bom-imp-cell{background:var(--surface2);border-radius:10px;padding:8px 10px;text-align:center;}
 .bom-imp-cell-v{font-size:18px;font-weight:var(--fw-semibold);}
 .bom-imp-cell-v.is-ok{color:var(--green);}
 .bom-imp-cell-v.is-warn{color:var(--yellow);}
@@ -390,7 +390,7 @@ a.bom-p-no:hover{text-decoration:underline}
 /* 一键出库结果弹窗（bom-checkout.js） */
 .bco-result-msg{font-size:var(--fs-sm);line-height:1.8;color:var(--text2);}
 .bco-stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px;}
-.bco-stat{background:var(--surface2);border-radius:7px;padding:9px 12px;}
+.bco-stat{background:var(--surface2);border-radius:10px;padding:9px 12px;}
 .bco-stat-k{font-size:var(--fs-xs);color:var(--text3);}
 .bco-stat-v{font-size:18px;font-weight:var(--fw-semibold);color:var(--text);}
 .bco-stat-v.is-alt{color:var(--green);}
@@ -400,7 +400,7 @@ a.bom-p-no:hover{text-decoration:underline}
 .bom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
 .bom-grid>.bom-card{
     display:flex;flex-direction:column;gap:10px;
-    padding:15px 16px;border-radius:10px;
+    padding:15px 16px;border-radius:14px;
     background:var(--surface);border:1px solid var(--border);
     box-shadow:var(--shadow-sm);
     transition:border-color var(--transition-base),box-shadow var(--transition-base),transform var(--transition-base);
@@ -417,7 +417,7 @@ a.bom-p-no:hover{text-decoration:underline}
 .bom-card-name:hover{color:var(--accent)}
 .bom-card-tags{display:inline-flex;align-items:center;gap:4px;flex:none;flex-wrap:wrap;justify-content:flex-end}
 .bom-tag{
-    display:inline-block;padding:1px 7px;border-radius:4px;
+    display:inline-block;padding:1px 7px;border-radius:6px;
     background:var(--surface2);color:var(--text2);
     font-size:var(--fs-xs);line-height:17px;white-space:nowrap;
 }
@@ -478,7 +478,7 @@ a.bom-p-no:hover{text-decoration:underline}
     /* 行 = 卡片：卡头（勾选 + 状态徽标右对齐）一行，其余字段行流 + 换行 */
     .bom-table tbody tr{
         display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;
-        border:1px solid var(--border);border-radius:10px;background:var(--surface);
+        border:1px solid var(--border);border-radius:14px;background:var(--surface);
         padding:10px 12px;margin-bottom:10px;box-shadow:none !important;height:auto !important;
     }
     .bom-col-chk{order:1;flex:none;width:auto;padding-left:0 !important}
@@ -537,7 +537,7 @@ a.bom-p-no:hover{text-decoration:underline}
 /* 待补行缺失字段 chip */
 .pm-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .pm-chip{
-    display:inline-block;padding:0 6px;border-radius:4px;
+    display:inline-block;padding:0 6px;border-radius:6px;
     background:var(--yellow-dim);border:1px solid rgba(245,158,11,.30);
     color:var(--yellow);font-size:var(--fs-xs);line-height:17px;white-space:nowrap;
 }
@@ -564,14 +564,14 @@ a.bom-p-no:hover{text-decoration:underline}
 }
 
 /* 摘要区：当前编辑草稿 + 正在查看（查看只读时双行） */
-.bom-ver-summary{display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin-bottom:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface2)}
+.bom-ver-summary{display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin-bottom:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface2)}
 .bom-ver-sum-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-md);color:var(--text)}
 .bom-ver-sum-line.is-readonly{font-size:var(--fs-sm);color:var(--text3)}
 /* 摘要行首标签（当前编辑 / 正在查看） */
 .bom-ver-sum-k{flex:none;font-size:var(--fs-sm);color:var(--text3)}
 /* 功能说明（四步主线）：常显，每条本身即入口（点击展开对应内联表单） */
-.bom-ver-guide{display:flex;flex-direction:column;gap:2px;padding:8px;margin-bottom:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface2)}
-.bom-ver-guide-item{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:7px;cursor:pointer;transition:background var(--transition-base)}
+.bom-ver-guide{display:flex;flex-direction:column;gap:2px;padding:8px;margin-bottom:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface2)}
+.bom-ver-guide-item{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;cursor:pointer;transition:background var(--transition-base)}
 .bom-ver-guide-item:hover{background:var(--surface3)}
 .bom-ver-step{flex:none;width:20px;height:20px;border-radius:50%;background:var(--accent-dim);color:var(--accent);font-size:var(--fs-sm);font-weight:var(--fw-semibold);display:flex;align-items:center;justify-content:center}
 .bom-ver-guide-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -579,20 +579,20 @@ a.bom-p-no:hover{text-decoration:underline}
 .bom-ver-guide-txt span{font-size:var(--fs-sm);color:var(--text3);overflow-wrap:anywhere}
 .bom-ver-go{flex:none;color:var(--text3);font-size:var(--fs-lg);line-height:1}
 .bom-ver-drawer .drawer-header h3{font-size:var(--fs-xl);font-weight:var(--fw-semibold)}
-.bom-ver-action{display:none;margin-bottom:14px;padding:14px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;background:var(--surface2)}
+.bom-ver-action{display:none;margin-bottom:14px;padding:14px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;background:var(--surface2)}
 .bom-ver-action.is-on{display:block}
 .bom-ver-form-t{display:block;margin-bottom:11px;font-size:var(--fs-md);font-weight:var(--fw-semibold);color:var(--text)}
 .bom-ver-form-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 #bomVerAction .bom-diff-result{max-height:none}
 /* 版本时间线 */
 .bom-ver-timeline{display:flex;flex-direction:column;gap:8px}
-.bom-ver-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.bom-ver-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
 .bom-ver-row.is-viewing{border-color:var(--accent);background:var(--accent-dim)}
 .bom-ver-row.is-draft{border-left:3px solid var(--accent)}
 .bom-ver-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 .bom-ver-row-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .bom-ver-no{font-size:var(--fs-md);font-weight:var(--fw-semibold);color:var(--text)}
-.bom-ver-badge{flex:none;padding:2px 9px;border-radius:10px;font-size:var(--fs-sm);line-height:1.5}
+.bom-ver-badge{flex:none;padding:2px 9px;border-radius:14px;font-size:var(--fs-sm);line-height:1.5}
 .bom-ver-badge.is-draft{background:var(--accent-dim);color:var(--accent)}
 .bom-ver-badge.is-released{background:var(--green-dim);color:var(--green)}
 .bom-ver-badge.is-archived{background:var(--surface3);color:var(--text3)}
@@ -608,7 +608,7 @@ a.bom-p-no:hover{text-decoration:underline}
 }
 
 /* 版本差异表 */
-.bom-diff-group{border:1px solid var(--border);border-radius:8px;background:var(--surface2)}
+.bom-diff-group{border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
 .bom-diff-summary{cursor:pointer;font-weight:600;}
 /* 组标题行下方留白（原 table 的 `margin-top:6px`） */
 .bom-diff-table{margin-top:6px;}
@@ -651,7 +651,7 @@ a.bom-p-no:hover{text-decoration:underline}
 .bom-more-menu.is-on{display:block;}
 
 /* 结果列表滚动框（添加物料 / 替代料两处共用，仅限高不同） */
-.bom-result-box{max-height:320px;overflow-y:auto;border:1px solid var(--border);border-radius:7px;background:var(--surface);}
+.bom-result-box{max-height:320px;overflow-y:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface);}
 .bom-result-box.is-tall{max-height:380px;}
 .bom-result-list{padding:6px;}
 
@@ -666,26 +666,26 @@ a.bom-p-no:hover{text-decoration:underline}
 .page-jump input.bom-page-input{width:54px;}
 
 /* 已选物料提示条 */
-.bom-sel-box{display:none;background:var(--green-dim);border:1px solid rgba(34,197,94,.3);border-radius:7px;padding:10px 13px;margin-top:12px;font-size:13px;}
+.bom-sel-box{display:none;background:var(--green-dim);border:1px solid rgba(34,197,94,.3);border-radius:10px;padding:10px 13px;margin-top:12px;font-size:13px;}
 .bom-sel-box.is-on{display:block;}
 .bom-sel-box-title{color:var(--green);font-weight:600;margin-bottom:4px;}
 .bom-sel-box-info{color:var(--text2);}
 
 /* 导入弹窗：文件名条 / 进度区 / 进度条 */
-.bom-imp-file{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:9px 13px;margin-bottom:12px;font-size:13px;}
+.bom-imp-file{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:9px 13px;margin-bottom:12px;font-size:13px;}
 .bom-imp-file.is-on{display:block;}
 .bom-imp-prog{display:none;margin-bottom:12px;}
 .bom-imp-prog.is-on{display:block;}
 /* 进度条上方的「状态 + 百分比」行 */
 .bom-imp-prog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;color:var(--text2);}
 /* 进度条轨道 */
-.bom-imp-track{height:8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);overflow:hidden;}
+.bom-imp-track{height:8px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);overflow:hidden;}
 .bom-imp-bar{width:0%;height:100%;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .3s ease;}
 .bom-imp-done{display:none;}
 .bom-imp-done.is-on{display:inline-flex;}
 
 /* 替代料弹窗：当前物料信息条 */
-.bom-alt-cur{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:10px 13px;font-size:13px;}
+.bom-alt-cur{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 13px;font-size:13px;}
 .bom-alt-cur-info{color:var(--text2);}
 .bom-alt-hint{margin-top:8px;font-size:12px;color:var(--text3);min-height:18px;}
 

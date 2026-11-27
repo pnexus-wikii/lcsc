@@ -85,7 +85,7 @@ html:has(#tab-settings.active) body{overflow-x:clip;}
 }
 .settings-card input[type=file]::file-selector-button{
     background:var(--surface);border:1px solid var(--border);
-    border-radius:4px;padding:4px 10px;margin-right:10px;
+    border-radius:6px;padding:4px 10px;margin-right:10px;
     font-size:var(--fs-sm);color:var(--text2);cursor:pointer;
     transition:border-color var(--transition-base),color var(--transition-base);
 }
@@ -95,7 +95,7 @@ html:has(#tab-settings.active) body{overflow-x:clip;}
 /* Logo 预览 */
 .settings-logo-preview{margin-bottom:6px;}
 .settings-logo-preview img{
-    height:28px;border-radius:4px;
+    height:28px;border-radius:6px;
     border:1px solid var(--border);background:var(--surface2);
 }
 

@@ -78,16 +78,16 @@ function closeOverlay(id){var el=document.getElementById(id); if(el) el.classLis
             '@keyframes acmFade{from{opacity:0}to{opacity:1}}' +
             '@keyframes acmPop{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}' +
             '.acm-dialog{width:min(400px,calc(100vw - 40px));background:var(--surface,#fff);border:1px solid var(--border,#e5e7eb);' +
-            'border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:24px 24px 20px;' +
+            'border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);padding:24px 24px 20px;' +
             'animation:acmPop .18s cubic-bezier(.34,1.4,.64,1);}' +
-            '.acm-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;' +
+            '.acm-icon{width:46px;height:46px;border-radius:16px;display:flex;align-items:center;justify-content:center;' +
             'font-size:22px;margin-bottom:14px;}' +
             '.acm-icon.danger{background:rgba(239,68,68,.12);}' +
             '.acm-icon.info{background:var(--accent-dim,rgba(79,142,247,.12));}' +
             '.acm-title{font-size:16px;font-weight:700;color:var(--text,#1a1d29);margin-bottom:8px;}' +
             '.acm-msg{font-size:13px;line-height:1.7;color:var(--text2,#6b7280);white-space:pre-line;margin-bottom:20px;}' +
             '.acm-btns{display:flex;justify-content:flex-end;gap:10px;}' +
-            '.acm-btn{padding:8px 20px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;' +
+            '.acm-btn{padding:8px 20px;border-radius:12px;font-size:13px;font-weight:500;cursor:pointer;' +
             'border:1px solid var(--border,#d1d5db);background:var(--surface2,#f5f6f8);color:var(--text,#1a1d29);' +
             'transition:all .15s ease;font-family:inherit;}' +
             '.acm-btn:hover{border-color:var(--border2,#9ca3af);}' +
@@ -589,7 +589,7 @@ var LCSC = {
         var colors = {success:'#22c55e', error:'#ef4444', warning:'#f59e0b', info:'#4f8ef7'};
         var hold   = (type === 'error') ? 8000 : ((type === 'warning') ? 5000 : 3000);
         var el = document.createElement('div');
-        el.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:8px;background:'+(colors[type] || colors.info)+';color:#fff;font-size:14px;z-index:99999;box-shadow:0 4px 16px rgba(0,0,0,.3);opacity:0;transition:opacity .3s;max-width:90vw;text-align:center;';
+        el.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:12px;background:'+(colors[type] || colors.info)+';color:#fff;font-size:14px;z-index:99999;box-shadow:0 4px 16px rgba(0,0,0,.3);opacity:0;transition:opacity .3s;max-width:90vw;text-align:center;';
         el.textContent = msg;
         document.body.appendChild(el);
         el.style.opacity = '1';
@@ -637,7 +637,7 @@ var LCSC = {
         if (tipEl) return tipEl;
         tipEl = document.createElement('div');
         tipEl.id = 'lcscTip';
-        tipEl.style.cssText = 'position:fixed;z-index:99998;max-width:340px;padding:6px 10px;background:var(--surface3,#272b3f);color:var(--text,#dde3f0);border:1px solid var(--border2,#343857);border-radius:6px;font-size:12px;line-height:1.5;box-shadow:0 4px 16px var(--shadow,rgba(0,0,0,.4));pointer-events:none;display:none;word-break:break-all;white-space:normal;';
+        tipEl.style.cssText = 'position:fixed;z-index:99998;max-width:340px;padding:6px 10px;background:var(--surface3,#272b3f);color:var(--text,#dde3f0);border:1px solid var(--border2,#343857);border-radius:10px;font-size:12px;line-height:1.5;box-shadow:0 4px 16px var(--shadow,rgba(0,0,0,.4));pointer-events:none;display:none;word-break:break-all;white-space:normal;';
         document.body.appendChild(tipEl);
         return tipEl;
     }

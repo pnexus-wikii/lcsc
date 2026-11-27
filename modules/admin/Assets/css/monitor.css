@@ -4,13 +4,13 @@
 .mon-page-title{margin:0;}
 .mon-view-switch{
     display:inline-flex;gap:2px;
-    border:1px solid var(--border);border-radius:8px;
+    border:1px solid var(--border);border-radius:12px;
     padding:2px;background:var(--surface2);
 }
 .mon-view-btn{
     border:none;background:transparent;color:var(--text2);
     padding:5px 14px;font-size:var(--fs-sm);cursor:pointer;
-    font-family:inherit;border-radius:6px;
+    font-family:inherit;border-radius:10px;
     transition:background var(--transition-base),color var(--transition-base);
 }
 .mon-view-btn:hover:not(.active){background:var(--surface3);color:var(--text);}
@@ -106,7 +106,7 @@ tr.is-today{background:var(--accent-dim);}
     font-size:var(--fs-xs);color:var(--text3);margin-top:4px;
 }
 .srv-meter-legend .lg{display:inline-flex;align-items:center;gap:4px;}
-.srv-meter-legend .dot{width:8px;height:8px;border-radius:2px;}
+.srv-meter-legend .dot{width:8px;height:8px;border-radius:4px;}
 
 /* 大屏视图 */
 .mon-dash{
@@ -194,7 +194,7 @@ tr.is-today{background:var(--accent-dim);}
     height:var(--bar-h,130px);width:100%;justify-content:center;
 }
 .mon-bar{
-    width:38%;max-width:26px;border-radius:4px 4px 0 0;
+    width:38%;max-width:26px;border-radius:6px 6px 0 0;
     background:linear-gradient(180deg,var(--accent),var(--accent-dim));
     position:relative;transition:height var(--transition-slow);
 }
@@ -266,7 +266,7 @@ tr.is-today{background:var(--accent-dim);}
 .mon-login-legend strong{font-family:var(--font-mono);color:var(--text);}
 .mon-dot{
     display:inline-block;width:9px;height:9px;
-    border-radius:2px;flex-shrink:0;
+    border-radius:4px;flex-shrink:0;
 }
 .mon-dot.ok{background:var(--green);}
 .mon-dot.bad{background:var(--red);}
@@ -320,7 +320,7 @@ tr.is-today{background:var(--accent-dim);}
 .mon-info-grid.is-top{margin-top:0;}
 .mon-info-item{
     background:var(--surface2);border:1px solid var(--border);
-    border-radius:7px;padding:8px 10px;
+    border-radius:10px;padding:8px 10px;
     font-size:var(--fs-xs);color:var(--text3);
 }
 .mon-info-item .i-val{
@@ -336,7 +336,7 @@ tr.is-today{background:var(--accent-dim);}
 .mon-mini-log{
     display:flex;align-items:center;gap:10px;
     font-size:var(--fs-sm);padding:5px 8px;
-    border-radius:6px;background:var(--surface2);
+    border-radius:10px;background:var(--surface2);
 }
 .mon-mini-log .t{
     color:var(--text3);font-family:var(--font-mono);

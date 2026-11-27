@@ -23,7 +23,7 @@
 .dh-score-total{font-size:18px;color:var(--text3);font-weight:400;}
 .dh-level-badge{
     display:inline-flex;align-items:center;gap:4px;
-    margin-top:8px;padding:3px 10px;border-radius:12px;
+    margin-top:8px;padding:3px 10px;border-radius:16px;
     font-size:var(--fs-sm);
 }
 .dh-level-ok  {background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.3);}

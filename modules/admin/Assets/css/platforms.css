@@ -3,7 +3,7 @@
 /* 说明卡（可折叠） */
 .plat-guide{
     background:var(--surface2);border:1px solid var(--border);
-    border-radius:8px;margin-bottom:16px;overflow:hidden;
+    border-radius:12px;margin-bottom:16px;overflow:hidden;
 }
 .plat-guide-head{
     display:flex;align-items:center;gap:8px;width:100%;
@@ -29,7 +29,7 @@
 .plat-type{
     background:var(--surface);border:1px solid var(--border);
     border-left:3px solid var(--border2);
-    border-radius:7px;padding:11px 13px;
+    border-radius:10px;padding:11px 13px;
 }
 .plat-type.is-standard{border-left-color:var(--accent);}
 .plat-type.is-loose{border-left-color:var(--yellow);}
@@ -40,12 +40,12 @@
 .plat-type-desc{font-size:var(--fs-xs);color:var(--text3);line-height:1.6;}
 .plat-type-desc code{
     font-family:var(--font-mono);font-size:11px;
-    background:var(--surface2);padding:1px 4px;border-radius:3px;
+    background:var(--surface2);padding:1px 4px;border-radius:5px;
 }
 .plat-warn{
     margin-top:12px;padding:9px 12px;
     background:var(--yellow-dim);border:1px solid rgba(245,158,11,.3);
-    border-radius:7px;font-size:var(--fs-sm);color:var(--text2);line-height:1.6;
+    border-radius:10px;font-size:var(--fs-sm);color:var(--text2);line-height:1.6;
 }
 
 /* 平台列表 */
@@ -76,7 +76,7 @@
 
 /* 添加 / 编辑表单 */
 .plat-form-box{
-    border:1px dashed var(--border);border-radius:8px;
+    border:1px dashed var(--border);border-radius:12px;
     padding:16px;background:var(--surface2);
 }
 .plat-form-box.is-editing{
@@ -99,7 +99,7 @@
 .plat-preview{
     margin-top:6px;padding:7px 10px;
     background:var(--surface);border:1px dashed var(--border2);
-    border-radius:6px;font-family:var(--font-mono);
+    border-radius:10px;font-family:var(--font-mono);
     font-size:var(--fs-xs);color:var(--text2);
     word-break:break-all;line-height:1.6;
 }
@@ -116,7 +116,7 @@
 .plat-modal-title small{font-size:var(--fs-sm);color:var(--text3);font-weight:400;}
 .tpl-step{
     background:var(--surface2);border:1px solid var(--border);
-    border-radius:7px;padding:14px;margin-bottom:12px;
+    border-radius:10px;padding:14px;margin-bottom:12px;
 }
 .tpl-step-title{
     font-size:var(--fs-sm);font-weight:600;color:var(--text);
@@ -126,21 +126,21 @@
 .tpl-step-desc{font-size:var(--fs-xs);color:var(--text3);line-height:1.7;margin-bottom:10px;}
 .tpl-status{
     background:var(--surface2);border:1px solid var(--border);
-    border-radius:7px;padding:10px 12px;margin-bottom:12px;
+    border-radius:10px;padding:10px 12px;margin-bottom:12px;
     font-size:var(--fs-sm);
 }
 .tpl-file-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
 .tpl-file-row input[type=file]{
     flex:1;min-width:220px;
     background:var(--surface);border:1px solid var(--border);
-    border-radius:6px;padding:6px 10px;font-size:var(--fs-sm);color:var(--text);
+    border-radius:10px;padding:6px 10px;font-size:var(--fs-sm);color:var(--text);
     cursor:pointer;
 }
 .tpl-map-wrap{margin-top:4px;}
 .tpl-map-summary{font-size:var(--fs-sm);color:var(--text2);margin-bottom:8px;}
 .tpl-map-scroll{
     overflow-x:auto;max-height:320px;
-    border:1px solid var(--border);border-radius:8px;
+    border:1px solid var(--border);border-radius:12px;
 }
 .tpl-map-scroll .data-table{width:100%;font-size:var(--fs-sm);margin:0;}
 .tpl-col-src{width:38%;}
@@ -168,7 +168,7 @@
 .tpl-map-warn{color:var(--red);}
 /* 样本预览区 */
 .tpl-prev-title{font-size:11px;color:var(--text3);margin-bottom:4px;}
-.tpl-prev-scroll{overflow-x:auto;max-height:150px;border:1px solid var(--border);border-radius:8px;}
+.tpl-prev-scroll{overflow-x:auto;max-height:150px;border:1px solid var(--border);border-radius:12px;}
 .data-table.tpl-prev-tb{font-size:11px;}
 
 /* 扫码参数：导入入口 + 编辑块 */
@@ -179,7 +179,7 @@
 .plat-qr-link{color:var(--accent);}
 .plat-qr-json{
     width:100%;min-height:200px;resize:vertical;
-    background:var(--surface);border:1px solid var(--border);border-radius:6px;
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
     padding:10px 12px;font-size:var(--fs-xs);line-height:1.6;color:var(--text);
 }
 .plat-qr-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;}

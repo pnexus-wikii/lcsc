@@ -162,7 +162,7 @@
     function showToast(msg, type = 'info') {
         const t = document.createElement('div');
         t.textContent = msg;
-        t.style.cssText = `position:fixed;top:20px;right:20px;padding:10px 20px;border-radius:8px;color:#fff;z-index:9999;font-size:14px;
+        t.style.cssText = `position:fixed;top:20px;right:20px;padding:10px 20px;border-radius:12px;color:#fff;z-index:9999;font-size:14px;
             background:${type === 'success' ? '#52c41a' : type === 'error' ? '#ff4d4f' : '#1890ff'}`;
         document.body.appendChild(t);
         setTimeout(() => t.remove(), 3000);

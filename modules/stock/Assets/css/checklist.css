@@ -48,7 +48,7 @@
 .check-filter-row select,
 .check-filter-row input{
     padding:6px 10px;border:1px solid var(--border);
-    border-radius:6px;background:var(--surface2);
+    border-radius:10px;background:var(--surface2);
     color:var(--text);font-size:var(--fs-md);font-family:inherit;
     transition:border-color var(--transition-base);
 }
@@ -84,7 +84,7 @@
 }
 .cs-list-tools select{
     padding:5px 9px;border:1px solid var(--border);
-    border-radius:6px;background:var(--surface2);
+    border-radius:10px;background:var(--surface2);
     color:var(--text);font-size:var(--fs-md);font-family:inherit;
     transition:border-color var(--transition-base);
 }
@@ -136,7 +136,7 @@
 
 /* 统计小片（总数 / 已盘 / 差异 / 跳过） */
 .cs-chip{
-    padding:6px 14px;border-radius:8px;
+    padding:6px 14px;border-radius:12px;
     background:var(--surface2);border:1px solid var(--border);
     text-align:center;
 }
@@ -171,7 +171,7 @@
 .cs-input-search{width:150px;}
 .cs-input-count{
     width:70px;text-align:center;
-    padding:4px 6px;border-radius:5px;
+    padding:4px 6px;border-radius:8px;
     border:1px solid var(--border);background:var(--surface2);color:var(--text);
 }
 
@@ -183,7 +183,7 @@
 /* 结果显示 */
 .check-result{
     margin-top:14px;padding:12px;
-    border-radius:8px;background:var(--surface2);
+    border-radius:12px;background:var(--surface2);
     display:none;
 }
 .check-result.success{
@@ -233,7 +233,7 @@
 }
 .stale-chip{
     display:flex;flex-direction:column;align-items:center;
-    padding:8px 18px;border-radius:8px;
+    padding:8px 18px;border-radius:12px;
     background:var(--surface2);border:1px solid var(--border);
 }
 .stale-chip-label{font-size:var(--fs-md);color:var(--text2);}
@@ -262,7 +262,7 @@
 
 /* 呆滞天数徽标：≥180 天加深警示 */
 .stale-days-badge{
-    display:inline-block;padding:2px 8px;border-radius:10px;
+    display:inline-block;padding:2px 8px;border-radius:14px;
     background:var(--accent-dim);color:var(--accent);
     font-weight:600;font-size:var(--fs-md);
 }
@@ -335,11 +335,11 @@
 .stale-bucket-head{
     display:flex;align-items:center;padding:8px 12px;
     font-size:var(--fs-sm);color:var(--text3);
-    background:var(--surface2);border:1px dashed var(--border);border-radius:8px;
+    background:var(--surface2);border:1px dashed var(--border);border-radius:12px;
 }
 .stale-bucket{
     flex:1;min-width:150px;
-    padding:10px 14px;border-radius:8px;
+    padding:10px 14px;border-radius:12px;
     background:var(--surface2);border:1px solid var(--border);
     border-left:3px solid var(--border2);
 }
@@ -365,7 +365,7 @@
 .stale-group-table{min-width:640px;}
 .stale-bar{display:flex;align-items:center;gap:8px;min-width:0;}
 .stale-bar-fill{
-    display:block;height:8px;border-radius:4px;
+    display:block;height:8px;border-radius:6px;
     background:var(--accent);flex:0 1 auto;max-width:120px;
 }
 .stale-bar em{font-style:normal;font-size:var(--fs-sm);color:var(--text3);font-family:var(--font-mono);}

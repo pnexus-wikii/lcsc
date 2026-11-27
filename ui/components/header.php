@@ -45,9 +45,11 @@ declare(strict_types=1);
     <div class="topbar-right">
         <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="切换主题">🌓</button>
         <?= $extraTopbarRight ?>
+        <?php if (!localWorkstationLogin()): ?>
         <form method="post" action="logout.php" class="form-inline" id="logoutForm">
             <input type="hidden" name="_csrf" value="<?=h(csrf())?>">
             <button type="submit" class="icon-btn is-plain">退出</button>
         </form>
+        <?php endif; ?>
     </div>
 </div>

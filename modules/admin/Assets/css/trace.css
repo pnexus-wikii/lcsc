@@ -12,7 +12,7 @@
 .trace-title{font-size:var(--fs-lg);font-weight:600;color:var(--text);letter-spacing:.2px;}
 .trace-retention{font-size:var(--fs-sm);color:var(--text3);white-space:nowrap;}
 /* 筛选区：浅底分组容器，快捷时段与条件行分区 */
-.trace-filter-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px;}
+.trace-filter-box{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:14px;}
 .trace-presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
 .trace-presets-label{font-size:var(--fs-sm);color:var(--text3);margin-right:2px;}
 .trace-chip{
@@ -27,7 +27,7 @@
 .trace-field > span{font-size:var(--fs-sm);color:var(--text2);}
 .trace-field input,.trace-field select{
     background:var(--surface);border:1px solid var(--border);color:var(--text);
-    padding:6px 10px;border-radius:7px;font-size:var(--fs-md);font-family:inherit;
+    padding:6px 10px;border-radius:10px;font-size:var(--fs-md);font-family:inherit;
     transition:border-color .15s ease,box-shadow .15s ease;
 }
 .trace-field input:focus,.trace-field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);}

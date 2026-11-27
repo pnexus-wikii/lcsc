@@ -80,7 +80,9 @@ $roleLabel   = isPrimaryAdmin() ? '主管理员' : '子用户';
 </div>
 
 <!-- 退出登录 -->
+<?php if (!localWorkstationLogin()): ?>
 <form method="post" action="../logout.php" class="m-card m-logout-form">
     <input type="hidden" name="_csrf" value="<?= h(csrf()) ?>">
     <button type="submit" class="m-btn m-btn-danger">退出登录</button>
 </form>
+<?php endif; ?>

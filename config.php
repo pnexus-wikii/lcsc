@@ -54,7 +54,9 @@ spl_autoload_register(function (string $class): void {
             $candidates = [$path];
             $slashPos = strpos($path, '/');
             if ($slashPos !== false) {
-                $candidates[] = strtolower(substr($path, 0, $slashPos)) . substr($path, $slashPos);
+                $lowerDirPath = strtolower(substr($path, 0, $slashPos)) . substr($path, $slashPos);
+                // modules 的实际目录名均为小写；在 Windows 挂载上也要与显式 require_once 路径一致。
+                $candidates = $prefix === 'Modules\\' ? [$lowerDirPath] : [$path, $lowerDirPath];
             } else {
                 $candidates[] = strtolower($path);
             }
@@ -900,6 +902,15 @@ function verifyCsrf(): void {
         header('Location: login.php?reason=csrf');
         exit;
     }
+}
+
+/** Personal workstation mode; disabled unless explicitly enabled in the loopback deployment. */
+function localWorkstationLogin(): bool {
+    $port = getenv('LCSC_LOCAL_PORT');
+    $peer = $_SERVER['LCSC_CONNECTION_PEER'] ?? '';
+    return getenv('LCSC_LOCAL_AUTOLOGIN') === '1' && getenv('LCSC_LOCAL_BIND') === '127.0.0.1'
+        && $peer !== '' && $peer === getenv('LCSC_LOCAL_GATEWAY')
+        && in_array($_SERVER['HTTP_HOST'] ?? '', ['127.0.0.1:' . $port, 'localhost:' . $port], true);
 }
 
 function currentUser(): ?array {

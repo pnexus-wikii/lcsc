@@ -7,6 +7,20 @@ startSession();
 // 已登录用户直接跳转首页
 if (currentUser()) { header('Location: ' . siteUrl('index.php')); exit; }
 
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && localWorkstationLogin()) {
+    $stmt = getDB()->prepare('SELECT id, username, role, parent_id, permissions, must_change_pw FROM users WHERE username = ?');
+    $stmt->execute([getenv('LCSC_ADMIN_USER')]);
+    if ($user = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        session_regenerate_id(true);
+        $_SESSION['csrf'] = bin2hex(random_bytes(16));
+        $_SESSION['user'] = $user;
+        traceLog((int)$user['id'], 'login', 'user', (int)$user['id'], '本机工作台自动登录');
+        header('Cache-Control: no-store');
+        header('Location: ' . siteUrl('index.php'));
+        exit;
+    }
+}
+
 $error = '';
 $sessionTimeout = ($_GET['reason'] ?? '') === 'timeout';
 

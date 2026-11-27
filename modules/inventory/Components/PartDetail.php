@@ -115,9 +115,9 @@ $attachments = $ctx['attachments'] ?? [];
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">
         <span style="font-weight:700;font-size:18px;color:var(--text)"><?= \h($model) ?></span>
         <?php if ($typeLabel !== ''): ?>
-        <span style="background:var(--surface2);color:var(--text2);padding:1px 7px;border-radius:4px;font-size:11px"><?= \h($typeLabel) ?></span>
+        <span style="background:var(--surface2);color:var(--text2);padding:1px 7px;border-radius:6px;font-size:11px"><?= \h($typeLabel) ?></span>
         <?php endif; ?>
-        <span style="display:inline-flex;align-items:center;gap:4px;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;font-family:'JetBrains Mono',monospace;" title="内部编号（搜索可输 P00001 或 #1）"><?= h(\partCode($internalId)) ?></span>
+        <span style="display:inline-flex;align-items:center;gap:4px;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:2px 8px;font-size:12px;font-weight:600;font-family:'JetBrains Mono',monospace;" title="内部编号（搜索可输 P00001 或 #1）"><?= h(\partCode($internalId)) ?></span>
     </div>
     <?php if($productName !== ''): ?><div style="color:var(--text2);font-size:13px;margin-bottom:6px"><?= \h($productName) ?></div><?php endif; ?>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -141,7 +141,7 @@ $facts = ['品牌' => $brand, '封装' => $package, '库位' => $location, '客�
 $facts = array_filter($facts, fn($v) => (string)$v !== '');
 if (count($facts) > 0):
 ?>
-<div style="display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px;padding:10px 14px;background:var(--surface2);border-radius:8px;font-size:12px">
+<div style="display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:16px;padding:10px 14px;background:var(--surface2);border-radius:12px;font-size:12px">
     <?php foreach ($facts as $k => $v): ?>
     <span><span style="color:var(--text3)"><?= \h($k) ?>：</span><span style="color:var(--text2);font-family:'JetBrains Mono',monospace"><?= \h($v) ?></span></span>
     <?php endforeach; ?>
@@ -150,7 +150,7 @@ if (count($facts) > 0):
 
 <!-- 关联标准物料提示 -->
 <?php if ($linkedPart !== null): ?>
-<div style="background:var(--accent-dim);border:1px solid var(--accent);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;display:flex;align-items:center;gap:8px;">
+<div style="background:var(--accent-dim);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:13px;display:flex;align-items:center;gap:8px;">
     <span style="color:var(--accent);">🔗</span>
     <span style="color:var(--text2);">参数参考自：</span>
     <a href="javascript:void(0)" onclick="openDrawer(<?= (int)$linkedPart['id'] ?>)" style="color:var(--accent);font-family:'JetBrains Mono',monospace;text-decoration:underline;"><?= \h((string)($linkedPart['model'] ?? '')) ?></a>
@@ -384,7 +384,7 @@ $datasheetUrl = (preg_match('~^https?://~i', $datasheetRaw) === 1) ? $datasheetR
         <tr>
             <td>
                 <a href="javascript:void(0)" onclick="openDrawer(<?= (int)($ap['id'] ?? 0) ?>)" style="color:var(--accent);font-family:'JetBrains Mono',monospace;"><?= \h((string)($ap['model'] ?? '')) ?></a>
-                <span style="display:inline-block;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:1px 5px;font-size:10px;font-weight:600;font-family:'JetBrains Mono',monospace;margin-left:6px" title="内部编号"><?= h(\partCode($ap['internal_id'] ?? 0)) ?></span>
+                <span style="display:inline-block;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:1px 5px;font-size:10px;font-weight:600;font-family:'JetBrains Mono',monospace;margin-left:6px" title="内部编号"><?= h(\partCode($ap['internal_id'] ?? 0)) ?></span>
             </td>
             <td style="font-size:12px;color:var(--text2)"><?= \h((string)($ap['product_name'] ?? '')) ?></td>
             <td style="font-family:'JetBrains Mono',monospace;font-size:12px;">库存: <?= (int)($ap['stock'] ?? 0) ?></td>
@@ -478,7 +478,7 @@ $datasheetUrl = (preg_match('~^https?://~i', $datasheetRaw) === 1) ? $datasheetR
     ?>
     <tr style="<?= $rowStyle ?>">
     <td class="td-time" title="<?= \h(substr(($l['order_time'] ?? null) ?: ($l['create_time'] ?? ''), 0, 16)) ?>"><?= \h(substr(($l['order_time'] ?? null) ?: ($l['create_time'] ?? ''), 0, 16)) ?></td>
-    <td><span style="background:<?= $col ?>22;color:<?= $col ?>;padding:1px 7px;border-radius:4px;font-size:11px"><?= $lab ?></span><?php if ($isSmp): ?><span style="color:var(--yellow);font-size:9px;margin-left:3px" title="样品不计资产">★</span><?php endif; ?></td>
+    <td><span style="background:<?= $col ?>22;color:<?= $col ?>;padding:1px 7px;border-radius:6px;font-size:11px"><?= $lab ?></span><?php if ($isSmp): ?><span style="color:var(--yellow);font-size:9px;margin-left:3px" title="样品不计资产">★</span><?php endif; ?></td>
     <td class="td-mono" style="color:<?= $c >= 0 ? 'var(--green)' : 'var(--red)' ?>"><?= $c >= 0 ? '+' : '' ?><?= $c ?></td>
     <td class="td-mono"><?= (int)($l['qty_before'] ?? 0) ?></td>
     <td class="td-mono"><?= (int)($l['qty_after'] ?? 0) ?></td>

@@ -22,6 +22,7 @@ $__css = __DIR__ . '/../Assets/css/mobile.css';
 <meta name="csrf" content="<?= h(csrf()) ?>">
 <meta name="mobile-frame" content="1">
 <title><?= h($pageTitle) ?> — <?= h($siteTitle) ?></title>
+<link rel="icon" type="image/svg+xml" href="../ui/assets/chip.svg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

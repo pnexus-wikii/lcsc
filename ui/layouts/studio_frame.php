@@ -129,23 +129,16 @@ try { localStorage.removeItem('studio_tabs'); } catch(e) {}
       <?php // 修改密码入口：原改密弹窗只在「用户管理」Tab（团队版专属）里，
             ?>
       <button class="icon-btn studio-pw-btn" onclick="location.href='index.php?v=change_password'" title="修改密码">🔑</button>
+      <?php if (!localWorkstationLogin()): ?>
       <form method="post" action="logout.php" class="form-inline">
         <input type="hidden" name="_csrf" value="<?=h(csrf())?>">
         <button type="submit" class="studio-logout-btn">退出</button>
       </form>
+      <?php endif; ?>
     </div>
   </aside>
-  <!-- 右侧：标签栏 + 面包屑 + 内容 -->
+  <!-- 右侧：面包屑 + 内容 -->
   <div class="studio-main">
-    <div class="studio-tabs">
-      <div class="studio-tabs-scroll" id="studioTabs"></div>
-      <!-- 标签栏右侧操作区：滚动箭头（溢出时显示）+ 关闭全部；不随标签横向滚动 -->
-      <div class="studio-tab-actions">
-        <button type="button" class="studio-tab-arrow" id="studioTabArrowL" onclick="studioScrollTabs(-1)" title="向左滚动">‹</button>
-        <button type="button" class="studio-tab-arrow" id="studioTabArrowR" onclick="studioScrollTabs(1)" title="向右滚动">›</button>
-        <button type="button" class="studio-tab-action" onclick="studioCloseAllTabs()" title="关闭全部标签（工作台保留）">✕ 全部</button>
-      </div>
-    </div>
     <div class="studio-breadcrumb" id="studioBreadcrumb"></div>
     <div class="studio-content" id="studioContent"></div>
   </div>
@@ -154,12 +147,6 @@ try { localStorage.removeItem('studio_tabs'); } catch(e) {}
 <!-- 网络断开 / 服务器异常 本地提示层（主框架内所有 iframe 共用这一份） -->
 <script src="modules/system/Assets/js/netguard.js?v=<?=APP_VERSION.'.'.filemtime(__DIR__.'/../../modules/system/Assets/js/netguard.js')?>"></script>
 
-<!-- 右键菜单 -->
-<div class="studio-ctx-menu" id="studioCtxMenu">
-  <button class="studio-ctx-item" onclick="studioCtxAction('close')">关闭</button>
-  <button class="studio-ctx-item" onclick="studioCtxAction('closeOther')">关闭其他</button>
-  <button class="studio-ctx-item danger" onclick="studioCtxAction('closeAll')">关闭全部</button>
-</div>
 <script>
 // ── 主题切换（团队版主框架独立处理：切换后广播到所有已打开 iframe 标签页） ──
 function applyTheme(t){
@@ -174,14 +161,13 @@ function toggleTheme(){applyTheme(document.documentElement.getAttribute('data-th
 function studioToast(msg) {
     var el = document.createElement('div');
     el.textContent = msg;
-    el.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:10px 24px;background:#1e293b;color:#f1f5f9;border-radius:8px;font-size:13px;z-index:99999;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:opacity .3s';
+    el.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:10px 24px;background:#1e293b;color:#f1f5f9;border-radius:12px;font-size:13px;z-index:99999;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:opacity .3s';
     document.body.appendChild(el);
     setTimeout(function(){ el.style.opacity='0'; setTimeout(function(){ el.remove(); },300); }, 2500);
 }
 
 // ── 团队版多标签页管理 ──
 var _studioTabs = [];
-var _studioCtxTarget = null;
 // ── 全局写操作序列号（跨标签页数据实时刷新机制）──
 var _studioWriteSeq = 0;
 window.studioMarkWrite = function() {
@@ -202,7 +188,7 @@ function studioToggleAdminGroup(e) {
     if (e) e.stopPropagation();
     _adminGroupOpen = !_adminGroupOpen;
     try { localStorage.setItem('studio_admin_group', _adminGroupOpen ? '1' : '0'); } catch(err) {}
-    studioRenderTabs();
+    studioRenderNavigation();
 }
 
 function tabId(url) {
@@ -227,21 +213,6 @@ function studioTabKey(url) {
         return 'admin::' + (studioAdminSubTabOf(url) || 'settings');
     }
     return mod;
-}
-
-/* 把指定标签滚动到可视区内（标签宽度跟随内容，超出标签栏时横向滚动） */
-function studioRevealTab(id) {
-    var bar = document.getElementById('studioTabs');
-    if (!bar) return;
-    var el = document.getElementById('stab_' + id);
-    if (!el) return;
-    var left = el.offsetLeft;
-    var right = left + el.offsetWidth;
-    if (left < bar.scrollLeft) {
-        bar.scrollLeft = Math.max(0, left - 8);
-    } else if (right > bar.scrollLeft + bar.clientWidth) {
-        bar.scrollLeft = right - bar.clientWidth + 8;
-    }
 }
 
 function studioNav(url, title) {
@@ -294,7 +265,7 @@ function studioNav(url, title) {
                                 tab: newSub,
                                 title: title
                             }, location.origin);
-                            studioRenderTabs();
+                            studioRenderNavigation();
                             studioSwitchTab(id);
                             studioSaveTabs();
                             return;
@@ -305,7 +276,7 @@ function studioNav(url, title) {
                 var separator = url.indexOf('?') >= 0 ? '&' : '?';
                 iframe.src = url + separator + 'tab_mode=studio';
             }
-            studioRenderTabs();
+            studioRenderNavigation();
             studioSwitchTab(id);
             studioSaveTabs();
             return;
@@ -315,7 +286,7 @@ function studioNav(url, title) {
     // 标签数量不设上限：标签宽度跟随标题内容，超出标签栏后横向滚动
     _studioTabs.push({ id: id, title: title, url: url, active: true, fixed: (url === 'index.php') });
     _studioTabs.forEach(function(t) { t.active = (t.id === id); });
-    studioRenderTabs();
+    studioRenderNavigation();
     studioLoadContent(url);
     studioSaveTabs();
 }
@@ -325,7 +296,7 @@ function studioUpdateTabTitle(url, title) {
     var tab = _studioTabs.find(function(t) { return t.id === id; });
     if (!tab) return;
     tab.title = title;
-    studioRenderTabs();
+    studioRenderNavigation();
     studioSaveTabs();
 }
 
@@ -342,7 +313,7 @@ function studioSwitchTab(id) {
     if (!tab) return;
     if (!document.getElementById('iframe_' + id)) studioLoadContent(tab.url);
     _studioTabs.forEach(function(t) { t.active = (t.id === id); });
-    studioRenderTabs();
+    studioRenderNavigation();
     // 切换时只显示/隐藏已有 iframe，不重建
     var container = document.getElementById('studioContent');
     if (container) {
@@ -397,86 +368,7 @@ function studioSwitchTab(id) {
 }
 
 // ── 移除标签对应的所有 iframe（含静默换入刷新产生的隐藏副本）──
-function studioRemoveIframes(id) {
-    document.querySelectorAll('iframe[data-tab-id="' + id + '"]').forEach(function(f) {
-        f.src = 'about:blank'; f.remove();
-    });
-    var iframe = document.getElementById('iframe_' + id);
-    if (iframe) { iframe.src = 'about:blank'; iframe.remove(); }
-}
-
-function studioCloseTab(id) {
-    var tab = _studioTabs.find(function(t) { return t.id === id; });
-    if (!tab || tab.fixed) return; // 工作台固定标签禁止关闭
-    var idx = _studioTabs.findIndex(function(t) { return t.id === id; });
-    if (idx < 0) return;
-    _studioTabs.splice(idx, 1);
-    // 移除对应 iframe 释放内存
-    studioRemoveIframes(id);
-    if (_studioTabs.length === 0) { studioNav('index.php', '工作台'); return; }
-    var nextIdx = idx > 0 ? idx - 1 : 0;
-    _studioTabs.forEach(function(t) { t.active = false; });
-    _studioTabs[nextIdx].active = true;
-    studioRenderTabs();
-    studioSwitchTab(_studioTabs[nextIdx].id);
-    studioSaveTabs();
-}
-
-function studioCloseOtherTabs(id) {
-    // 工作台固定标签始终保留
-    _studioTabs.forEach(function(t) {
-        if (t.id !== id && !t.fixed) {
-            studioRemoveIframes(t.id);
-        }
-    });
-    _studioTabs = _studioTabs.filter(function(t) { return t.id === id || t.fixed; });
-    if (_studioTabs.length > 0) {
-        var act = _studioTabs.some(function(t) { return t.id === id; }) ? id : _studioTabs[0].id;
-        _studioTabs.forEach(function(t) { t.active = (t.id === act); });
-        studioRenderTabs();
-        studioSwitchTab(act);
-    }
-    studioSaveTabs();
-}
-
-function studioCloseAllTabs() {
-    // 移除所有非固定 iframe（工作台保留）
-    var container = document.getElementById('studioContent');
-    _studioTabs.forEach(function(t) {
-        if (!t.fixed) {
-            studioRemoveIframes(t.id);
-        }
-    });
-    _studioTabs = _studioTabs.filter(function(t) { return t.fixed; });
-    if (_studioTabs.length > 0) {
-        _studioTabs.forEach(function(t) { t.active = (t.id === _studioHomeId); });
-        studioRenderTabs();
-        studioSwitchTab(_studioHomeId);
-        studioSaveTabs();
-    } else {
-        studioNav('index.php', '工作台');
-    }
-}
-
-function studioRenderTabs() {
-    var container = document.getElementById('studioTabs');
-    if (!container) return;
-    var html = '';
-    _studioTabs.forEach(function(t) {
-        // 工作台固定标签不渲染关闭按钮
-        var closeBtn = t.fixed ? '' : '<span class="studio-tab-close" onclick="event.stopPropagation();studioCloseTab(\'' + t.id + '\')">×</span>';
-        html += '<div class="studio-tab ' + (t.active ? 'active' : '') + '" id="stab_' + t.id + '" onclick="studioSwitchTab(\'' + t.id + '\')" oncontextmenu="studioTabCtx(event,\'' + t.id + '\')">'
-            + '<span title="' + t.title.replace(/"/g, '&quot;') + '">' + t.title + '</span>'
-            + closeBtn
-            + '</div>';
-    });
-    container.innerHTML = html;
-    studioUpdateArrows();
-    // 激活标签始终滚动到可视区（标签宽度随内容，超出标签栏时横向滚动）
-    if (_studioTabs.some(function(t){ return t.active; })) {
-        var act = _studioTabs.find(function(t) { return t.active; });
-        if (act) studioRevealTab(act.id);
-    }
+function studioRenderNavigation() {
     document.querySelectorAll('.studio-nav-item').forEach(function(el) { el.classList.remove('active'); });
     var activeTab = _studioTabs.find(function(t) { return t.active; });
     var adminActive = false;
@@ -509,22 +401,6 @@ function studioRenderTabs() {
         }
     }
     studioUpdateBreadcrumb();
-}
-
-// ── 标签栏滚动箭头 ──
-function studioScrollTabs(dir) {
-    var c = document.getElementById('studioTabs');
-    if (c) c.scrollBy({ left: dir * 220, behavior: 'smooth' });
-}
-function studioUpdateArrows() {
-    var c = document.getElementById('studioTabs');
-    if (!c) return;
-    var l = document.getElementById('studioTabArrowL');
-    var r = document.getElementById('studioTabArrowR');
-    if (!l || !r) return;
-    var overflow = c.scrollWidth > c.clientWidth + 4;
-    l.classList.toggle('hidden', !overflow || c.scrollLeft <= 4);
-    r.classList.toggle('hidden', !overflow || c.scrollLeft >= c.scrollWidth - c.clientWidth - 4);
 }
 
 // ── 面包屑：首页 > 分组 > 当前页面 ──
@@ -620,7 +496,7 @@ function studioRestoreTabs() {
             // 确保只有一个active
             var hasActive = _studioTabs.some(function(t) { return t.active; });
             if (!hasActive) _studioTabs[0].active = true;
-            studioRenderTabs();
+            studioRenderNavigation();
             var active = _studioTabs.find(function(t) { return t.active; });
             if (active) studioLoadContent(active.url);
             return;
@@ -628,30 +504,6 @@ function studioRestoreTabs() {
     } catch(e) {}
     studioNav('index.php', '工作台');
 }
-
-// 右键菜单
-function studioTabCtx(e, id) {
-    e.preventDefault();
-    e.stopPropagation();
-    _studioCtxTarget = id;
-    var menu = document.getElementById('studioCtxMenu');
-    menu.style.left = e.clientX + 'px';
-    menu.style.top = e.clientY + 'px';
-    menu.classList.add('show');
-}
-function studioCtxAction(action) {
-    var menu = document.getElementById('studioCtxMenu');
-    menu.classList.remove('show');
-    if (!_studioCtxTarget) return;
-    if (action === 'close') studioCloseTab(_studioCtxTarget);
-    else if (action === 'closeOther') studioCloseOtherTabs(_studioCtxTarget);
-    else if (action === 'closeAll') studioCloseAllTabs();
-    _studioCtxTarget = null;
-}
-document.addEventListener('click', function() {
-    var menu = document.getElementById('studioCtxMenu');
-    if (menu) menu.classList.remove('show');
-});
 
 // ── 侧边栏收起/展开（持久化；收起时仅显示图标，悬停原生 title 提示页面名） ──
 function studioToggleSidebar() {
@@ -661,14 +513,14 @@ function studioToggleSidebar() {
     try { localStorage.setItem('studio_sidebar_collapsed', collapsed ? '1' : '0'); } catch(e) {}
     var btn = document.getElementById('sidebarToggleBtn');
     if (btn) btn.textContent = collapsed ? '⟩' : '⟨';
-    if (typeof studioRenderTabs === 'function') studioRenderTabs();
+    if (typeof studioRenderNavigation === 'function') studioRenderNavigation();
 }
 (function studioInitSidebar(){
     var collapsed = false;
     try { collapsed = localStorage.getItem('studio_sidebar_collapsed') === '1'; } catch(e) {}
     var sb = document.getElementById('studioSidebar');
     if (collapsed && sb) sb.classList.add('collapsed');
-    if (typeof studioRenderTabs === 'function') studioRenderTabs();
+    if (typeof studioRenderNavigation === 'function') studioRenderNavigation();
     var btn = document.getElementById('sidebarToggleBtn');
     if (btn) btn.textContent = collapsed ? '⟩' : '⟨';
     // 为每个导航项补 title（收起态鼠标悬停停留时显示页面名）
@@ -688,21 +540,6 @@ window.addEventListener('message', function(ev){
 });
 
 studioRestoreTabs();
-(function(){
-    var tabsEl = document.getElementById('studioTabs');
-    if (tabsEl) {
-        tabsEl.addEventListener('scroll', studioUpdateArrows);
-        // 鼠标滚轮横向滚动标签栏（触控板/Shift+滚轮同样生效）
-        tabsEl.addEventListener('wheel', function(e){
-            if (tabsEl.scrollWidth <= tabsEl.clientWidth) return;
-            var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-            if (!delta) return;
-            e.preventDefault();
-            tabsEl.scrollLeft += delta;
-        }, {passive:false});
-    }
-    window.addEventListener('resize', studioUpdateArrows);
-})();
 </script>
 </body>
 </html>

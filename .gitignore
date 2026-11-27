@@ -1,0 +1,16 @@
+.env
+config.db.php
+.installed
+.secret_key
+backups/*
+!backups/.gitkeep
+uploads/*
+!uploads/.htaccess
+updates/*
+!updates/.htaccess
+vendor/
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.log

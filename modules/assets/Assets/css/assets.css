@@ -60,7 +60,7 @@
 .asset-filter-form .form-group input,
 .asset-filter-form .form-group select{
     background:var(--surface2);border:1px solid var(--border);
-    border-radius:7px;padding:8px 11px;font-size:13px;
+    border-radius:10px;padding:8px 11px;font-size:13px;
     color:var(--text);transition:border-color .15s,box-shadow .15s;
     width:100%;
 }
@@ -111,7 +111,7 @@
 .as-ppn-sub{font-size:11px;color:var(--text2);}
 /* 操作类型标签。原为后端给的十六进制 + `22` 透明后缀拼色， */
 .as-tag{
-    display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;
+    display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;
     background:var(--surface3);color:var(--text2);
 }
 .as-tag.is-blue{background:var(--accent-dim);color:var(--accent);}

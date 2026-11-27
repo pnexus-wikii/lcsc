@@ -19,7 +19,7 @@
 /* 2. 统一查询栏 .filter-bar */
 .filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;}
 .filter-bar .filter-input,.filter-bar .filter-select,.filter-bar .filter-date{
-  padding:6px 10px;border:1px solid var(--border);border-radius:6px;
+  padding:6px 10px;border:1px solid var(--border);border-radius:10px;
   background:var(--surface2);color:var(--text);font-size:var(--fs-md);font-family:inherit;
   transition:border-color .15s;
 }
@@ -82,7 +82,7 @@
 /* 7. 卡片容器 .card-group（分组卡片布局：导出中心等） */
 .card-group{display:grid;gap:14px;}
 .card-group .card-item{
-  background:var(--surface);border:1px solid var(--border);border-radius:6px;
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
   padding:16px 18px;box-shadow:0 1px 3px var(--shadow);transition:border-color .15s;
 }
 .card-group .card-item:hover{border-color:var(--border2);}
